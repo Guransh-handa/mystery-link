@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Notification</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 20px auto;
+        }
+
+        /* Sleek Mystery Card Layout */
+        .story-card {
+            background: #ffffff;
+            padding: 45px 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #e1e8ed;
+        }
+
+        /* Dynamic Image Holder - Hidden at start */
+        .display-photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+            display: none; /* Invisible on the main cover */
+        }
+
+        /* Text Presentation */
+        .message-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #4a5568;
+            margin: 25px 0;
+        }
+
+        .prank-text {
+            color: #ff4757;
+            font-size: 3.8rem;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 2px;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+        }
+
+        /* Main Dashboard Button */
+        .action-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.35);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="story-card" id="cardWrapper">
+            
+            <!-- Dynamic Image Holder (Starts completely hidden) -->
+            <img id="mainImage" src="" class="display-photo" alt="Dynamic Display">
+            
+            <!-- Main Cover Text Design -->
+            <div id="messageContainer">
+                <div style="background: #eef2ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
+                    <span style="font-size: 1.8rem;">✨</span>
+                </div>
+                <h2 style="color: #1f2937; margin: 0; font-size: 1.8rem; letter-spacing: -0.5px;">Workspace Shared Link</h2>
+                <p class="message-text" style="color: #6b7280; font-size: 1.1rem; margin-top: 10px;">
+                    A custom development layout has been compiled and shared. Click below to initialize the script preview.
+                </p>
+            </div>
+
+            <!-- Launcher Button -->
+            <button id="actionButton" class="action-btn" onclick="nextStep()">Run Preview Script ⚡</button>
+
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0; 
+
+        function nextStep() {
+            const imageEl = document.getElementById("mainImage");
+            const messageEl = document.getElementById("messageContainer");
+            const btnEl = document.getElementById("actionButton");
+            const cardEl = document.getElementById("cardWrapper");
+
+            if (currentStep === 0) {
+                // --- STEP 1: THE PRANK ---
+                currentStep = 1;
+                
+                // Reveal the image frame and change target
+                imageEl.style.display = "block";
+                imageEl.src = "prank.jpg";
+                
+                // Update card background for intense dramatic effect
+                cardEl.style.background = "linear-gradient(0deg, #ffdee9 0%, #b5fffc 100%)";
+                
+                // Injected Prank UI
+                messageEl.innerHTML = `
+                    <h1 class="prank-text">HAHAHA LOL 😂</h1>
+                    <p class="message-text" style="color: #ff4757; font-weight: bold; font-size: 1.4rem;">
+                        Got you! You actually thought this was going to be a regular wholesome page?
+                    </p>
+                `;
+                
+                btnEl.classList.add("hidden");
+
+                // Auto-timer sequence: 5 seconds countdown to nice view
+                setTimeout(() => {
+                    // --- STEP 2: LOVELY MESSAGE ---
+                    currentStep = 2;
+                    
+                    // Reset card wrapper layout
+                    cardEl.style.background = "#ffffff";
+                    
+                    // Switch to nice photo
+                    imageEl.src = "lovely_photo.jpg";
+                    
+                    // Render message
+                    messageEl.innerHTML = `
+                        <h2 style="color: #7c3aed; font-size: 1.8rem; margin-top: 0;">A Real Thank You</h2>
+                        <p class="message-text" style="color: #4b5563;">
+                            Okay, joke over! In all seriousness, thank you for being an amazing guide, a great mentor, and someone who always keeps me grounded. I really appreciate having you around.
+                        </p>
+                    `;
+                    
+                    // Re-render button custom style
+                    btnEl.innerText = "Next ➡️";
+                    btnEl.style.background = "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)";
+                    btnEl.classList.remove("hidden");
+                }, 5000);
+
+            } else if (currentStep === 2) {
+                // --- STEP 3: VIBE MATCH ---
+                currentStep = 3;
+                
+                imageEl.src = "vibe_photo.jpg";
+                
+                messageEl.innerHTML = `
+                    <p class="message-text" style="font-size: 1.5rem; color: #111827; font-weight: 600; line-height: 1.5; padding: 10px 0;">
+                        "You are best sister in world , idk why my vibe just match with you not anyone else that's a good stuff ig 😆❤️"
+                    </p>
+                `;
+                
+                btnEl.innerText = "Next ➡️";
+
+            } else if (currentStep === 3) {
+                // --- STEP 4: APOLOGY & AUTO RE-ROUTE ---
+                currentStep = 4;
+                
+                imageEl.src = "sorry_photo.jpg";
+                
+                messageEl.innerHTML = `
+                    <p class="message-text" style="font-size: 1.5rem; color: #374151; font-weight: 600;">
+                        "sorry for what I did wrong till now . 😔🥀"
+                    </p>
+                    <p style="color: #9ca3af; font-size: 0.95rem; margin-top: 25px; font-weight: 500;">
+                        Session ending. Redirecting in 10 seconds...
+                    </p>
+                `;
+                
+                btnEl.classList.add("hidden");
+
+                // Final exit countdown
+                setTimeout(() => {
+                    window.location.href = "https://www.google.com"; 
+                }, 10000);
+            }
+        }
+    </script>
+
+</body>
+</html>
